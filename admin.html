@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0e24">
+  <title>星愿物语 · 运维端</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+  <!-- 登录 -->
+  <div id="login-view" class="login-view">
+    <div class="login-card">
+      <div class="login-emblem">✦</div>
+      <h1>星愿物语 · 运维端</h1>
+      <p class="login-desc">家长专属后台：管理卡牌与卡池、调整任务活动与连签奖励，还可以给小朋友赠送原石和补签卡。</p>
+      <label class="a-label" for="login-password">运维密码</label>
+      <input id="login-password" class="a-input login-input" type="password" placeholder="请输入运维密码" autocomplete="current-password">
+      <button id="login-btn" class="a-btn gold login-btn" type="button">登 录</button>
+      <div id="login-error" class="login-error"></div>
+      <p class="login-hint">默认密码见 <code>README.md</code> 或服务器启动日志。<br>修改密码：<code>ADMIN_PASSWORD=新密码 node server.js</code></p>
+      <a class="login-back" href="/">← 返回游戏</a>
+    </div>
+  </div>
+
+  <!-- 后台 -->
+  <div id="admin-view" class="admin-view hidden">
+    <header class="admin-top">
+      <div class="admin-brand">
+        <span class="admin-logo">✦</span>
+        <div>
+          <b>星愿物语 · 运维端</b>
+          <small>家长控制台</small>
+        </div>
+      </div>
+      <div class="admin-top-right">
+        <a class="ghost-link" href="/" target="_blank" rel="noopener">打开游戏 ↗</a>
+        <button id="logout-btn" class="ghost-link" type="button">退出登录</button>
+      </div>
+    </header>
+
+    <nav class="admin-tabs" id="admin-tabs">
+      <button type="button" data-tab="players" class="active">👥 玩家与赠送</button>
+      <button type="button" data-tab="cards">🎴 卡牌管理</button>
+      <button type="button" data-tab="banner">✨ 卡池设置</button>
+      <button type="button" data-tab="config">📋 任务与活动</button>
+    </nav>
+
+    <main class="admin-main">
+      <section id="panel-players" class="admin-panel"></section>
+      <section id="panel-cards" class="admin-panel hidden"></section>
+      <section id="panel-banner" class="admin-panel hidden"></section>
+      <section id="panel-config" class="admin-panel hidden"></section>
+    </main>
+  </div>
+
+  <div id="admin-modal-root"></div>
+  <div id="admin-toast-root" aria-live="polite"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

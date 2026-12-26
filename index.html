@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0e24">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>星愿物语 · 抽卡小游戏</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 内联 SVG 图标与渐变定义 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="gemGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#e6f8ff"/>
+        <stop offset=".5" stop-color="#7cd6ff"/>
+        <stop offset="1" stop-color="#6a7dff"/>
+      </linearGradient>
+      <symbol id="i-gem" viewBox="0 0 24 24">
+        <path d="M12 1.6l3.1 7.3 7.3 3.1-7.3 3.1L12 22.4l-3.1-7.3L1.6 12l7.3-3.1z" fill="url(#gemGrad)"/>
+        <path d="M12 5.4l1.8 4.8 4.8 1.8-4.8 1.8L12 18.6l-1.8-4.8L5.4 12l4.8-1.8z" fill="#fff" opacity=".4"/>
+      </symbol>
+      <symbol id="i-wishcoin" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="12" cy="12" r="6.7" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/>
+        <path d="M12 6.6l1.65 3.35 3.7.54-2.68 2.61.63 3.68L12 15.04 8.7 16.78l.63-3.68-2.68-2.61 3.7-.54z" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24">
+        <path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M4 5.5C4 4.7 4.7 4 5.5 4H10c1.1 0 2 .9 2 2v13c0-.8-.9-1.5-2-1.5H5.5C4.7 17.5 4 16.8 4 16V5.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M20 5.5C20 4.7 19.3 4 18.5 4H14c-1.1 0-2 .9-2 2v13c0-.8.9-1.5 2-1.5h4.5c.8 0 1.5-.7 1.5-1.5V5.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-task" viewBox="0 0 24 24">
+        <rect x="5" y="4" width="14" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M9 4.5V3.5h6v1" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M8.5 10h7M8.5 13.5h7M8.5 17h4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-event" viewBox="0 0 24 24">
+        <rect x="3.5" y="8.5" width="17" height="4" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M5 12.5V19a1.5 1.5 0 001.5 1.5h11A1.5 1.5 0 0019 19v-6.5M12 8.5V20.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 8.5C10.5 8.5 7.5 8.2 7.5 6.2c0-1.4 1.6-1.8 2.6-1 1 .8 1.9 3.3 1.9 3.3zm0 0c1.5 0 4.5-.3 4.5-2.3 0-1.4-1.6-1.8-2.6-1-1 .8-1.9 3.3-1.9 3.3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4L18 18M18 6l-1.6 1.6M7.6 16.4L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-star">✦</span>
+        <div class="brand-text">
+          <b>星愿物语</b>
+          <small>GOOD LUCK · 星海祈愿</small>
+        </div>
+      </div>
+      <div class="currency">
+        <div class="cur-pill" title="原石">
+          <svg class="ico"><use href="#i-gem"/></svg>
+          <span id="primogem-count">0</span>
+        </div>
+        <div class="cur-pill star" title="星辉">
+          <span class="starlight-glyph">✦</span>
+          <span id="starlight-count">0</span>
+        </div>
+        <button class="cur-pill coin" id="wishcoin-pill" type="button" data-action="wishcoins" title="星愿币（点击使用）">
+          <svg class="ico"><use href="#i-wishcoin"/></svg>
+          <span id="wishcoin-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="view" class="view"></main>
+
+    <nav class="tabbar" id="tabbar" aria-label="主导航">
+      <button class="tab" type="button" data-action="tab" data-tab="wish">
+        <svg class="ico"><use href="#i-star"/></svg><span>祈愿</span>
+      </button>
+      <button class="tab" type="button" data-action="tab" data-tab="collection">
+        <svg class="ico"><use href="#i-book"/></svg><span>图鉴</span>
+      </button>
+      <button class="tab" type="button" data-action="tab" data-tab="tasks">
+        <svg class="ico"><use href="#i-task"/></svg><span>委托</span>
+      </button>
+      <button class="tab" type="button" data-action="tab" data-tab="events">
+        <svg class="ico"><use href="#i-event"/></svg><span>活动</span>
+      </button>
+      <button class="tab" type="button" data-action="tab" data-tab="settings">
+        <svg class="ico"><use href="#i-gear"/></svg><span>设置</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+
+  <script src="js/gacha.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/vendor/three.bundle.min.js"></script>
+  <script src="js/meteor.js"></script>
+  <script src="js/meteor3d.js"></script>
+  <script src="js/skill3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
